@@ -163,10 +163,10 @@ const BlogPost = () => {
         {/* 2. Dark Green Overlay with Multiply Blend */}
         <div className="absolute inset-0 bg-green-950/90 mix-blend-multiply z-10"></div>
         
-        {/* 3. Gradient Fade to Gray-50 (Blending Mode Effect) */}
+      
         <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-gray-50 to-transparent z-20"></div>
         
-        {/* Content */}
+        
         <div className="relative z-30 w-full pb-16 px-4">
           <div className="max-w-7xl mx-auto w-full px-4">
             

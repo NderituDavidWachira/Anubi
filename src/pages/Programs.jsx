@@ -1,61 +1,19 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { 
-  Trophy, BookOpen, Megaphone, Hammer, 
-  CheckCircle2, ArrowRight, Heart, Users, 
-  Baby, GraduationCap, Sprout, BarChart3, 
-  ClipboardCheck, Landmark, Gavel, Camera,
-  PlayCircle
-} from 'lucide-react';
 
-// --- SUB-COMPONENT: Program Media Gallery ---
-const MediaStrip = ({ colorClass }) => (
-  <div className="mt-8 border-t border-gray-100 pt-6">
-    <div className="flex items-center justify-between mb-4">
-      <h5 className="text-sm font-bold text-gray-700 flex items-center gap-2">
-        <Camera className="w-4 h-4 text-lime-600" />
-        Media Highlights
-      </h5>
-      {/* View All Gallery button removed */}
-    </div>
-    {/* Placeholder for uploaded images/videos */}
-    <div className="grid grid-cols-4 gap-2 h-20">
-      <div className="rounded-lg bg-gray-200 overflow-hidden relative group cursor-pointer">
-        <img src="/images/slide12.jpg" className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform" alt="Activity" />
-      </div>
-      <div className="rounded-lg bg-gray-200 overflow-hidden relative group cursor-pointer">
-        <img src="/images/slide13.jpg" className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform" alt="Activity" />
-      </div>
-      <div className="rounded-lg bg-gray-200 overflow-hidden relative group cursor-pointer">
-        <img src="/images/slide11.jpg" className="w-full h-full object-cover opacity-80 group-hover:scale-110 transition-transform" alt="Activity" />
-        {/* Video Indicator Overlay Example */}
-        <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/10">
-          <PlayCircle className="w-6 h-6 text-white drop-shadow-md" />
-        </div>
-      </div>
-      <div className="rounded-lg bg-gray-100 flex items-center justify-center text-xs text-gray-400 font-medium border border-gray-200 hover:bg-gray-50 cursor-pointer transition-colors">
-        +12
-      </div>
-    </div>
-  </div>
-);
-
-const ProgramCard = ({ title, icon, description, activities, outcomes, colorClass, bgImage }) => (
-  <div className="group bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden flex flex-col h-full border border-gray-100 hover:border-lime-500/30">
+const ProgramCard = ({ title, description, activities, outcomes, colorClass, bgImage }) => (
+  <div className="bg-white rounded-3xl shadow-lg overflow-hidden flex flex-col h-full border border-gray-100">
     
-    {/* Card Header with Image & Reduced Overlay */}
+    {/* Card Header with Image */}
     <div className="relative h-64 overflow-hidden">
       <div 
-        className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
+        className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: `url('${bgImage}')` }}
       />
-      <div className={`absolute inset-0 ${colorClass} opacity-60 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-70`}></div>
+      <div className={`absolute inset-0 ${colorClass} opacity-60 mix-blend-multiply`}></div>
       <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent"></div>
 
       <div className="relative z-10 h-full flex flex-col justify-end p-6">
-        <div className="bg-white/20 w-fit p-3 rounded-2xl backdrop-blur-md mb-4 shadow-sm border border-white/20">
-          {React.cloneElement(icon, { className: "w-8 h-8 text-white" })}
-        </div>
         <h3 className="text-3xl font-bold font-montserrat text-white tracking-tight drop-shadow-md">{title}</h3>
         <div className="w-12 h-1 bg-lime-400 mt-3 rounded-full shadow-sm"></div>
       </div>
@@ -75,8 +33,7 @@ const ProgramCard = ({ title, icon, description, activities, outcomes, colorClas
         </div>
         <ul className="space-y-3">
           {activities.map((act, i) => (
-            <li key={i} className="flex items-start text-sm text-gray-700">
-              <CheckCircle2 className="w-5 h-5 text-lime-600 mr-3 mt-0.5 flex-shrink-0" />
+            <li key={i} className="text-sm text-gray-700">
               <span className="font-medium text-gray-600">{act}</span>
             </li>
           ))}
@@ -85,22 +42,17 @@ const ProgramCard = ({ title, icon, description, activities, outcomes, colorClas
 
       {/* Outcomes Section */}
       <div className="mt-auto">
-        <h4 className="flex items-center font-bold text-gray-800 text-sm uppercase tracking-wider mb-4">
-          <span className="w-2 h-2 rounded-full bg-green-700 mr-2"></span>
+        <h4 className="font-bold text-gray-800 text-sm uppercase tracking-wider mb-4">
           Expected Impact
         </h4>
         <ul className="space-y-2">
           {outcomes.map((out, i) => (
-            <li key={i} className="flex items-start text-sm text-gray-600 italic">
-              <ArrowRight className="w-4 h-4 text-green-600 mr-2 mt-0.5 flex-shrink-0" />
+            <li key={i} className="text-sm text-gray-600 italic">
               <span>{out}</span>
             </li>
           ))}
         </ul>
       </div>
-
-      {/* NEW: Media/Photos Section per Programme */}
-      <MediaStrip colorClass={colorClass} />
     </div>
   </div>
 );
@@ -108,75 +60,71 @@ const ProgramCard = ({ title, icon, description, activities, outcomes, colorClas
 const Programs = () => {
   const programs = [
     {
-      title: "Sports Development",
-      icon: <Trophy />,
+      title: "Education and Capacity Development ",
       colorClass: "bg-blue-900", 
       bgImage: "/images/slide12.jpg", 
-      description: "Using sports as a strategic tool for youth engagement, peacebuilding, and talent identification in Kenya.",
       activities: [
-        "Community sports tournaments",
-        "Youth sports clubs establishment",
-        "Sports equipment drives",
-        "Mentorship sessions"
+        "Provide bursaries and scholarships. ",
+        "Offer mentorship and life skills.",
+        "Support digital literacy.",
+        "Supply learning materials."
       ],
       outcomes: [
-        "Improved discipline & teamwork",
-        "Reduction in idle-time social vices",
-        "Identification of elite talent"
+        "Increased access to education.",
+        "Improved academic performance.",
+        "Skilled and empowered learners.",
+        "Better future opportunities."
       ]
     },
     {
-      title: "Education Support",
-      icon: <BookOpen />,
+      title: "Sports Development and Talent Management",
       colorClass: "bg-yellow-600",
       bgImage: "/images/slide13.jpg",
-      description: "Reducing barriers to education for vulnerable children to ensure retention and quality learning.",
       activities: [
-        "Scholarships & school fees",
-        "Book & material donations",
-        "Digital literacy workshops",
-        "Infrastructure improvement"
+        "Identify and nurture talent.",
+        "Organize sports activities.",
+        "Mentor young athletes.",
+        "Promote healthy living."
       ],
       outcomes: [
-        "Improved academic performance",
-        "Higher school retention rates",
-        "Digitally literate youth"
+        "Improved sports talent.",
+        "Increased youth participation.",
+        "Enhanced discipline and teamwork.",
+        "Healthier communities."
       ]
     },
     {
-      title: "Advocacy",
-      icon: <Megaphone />,
+      title: "Advocacy and Social Justice",
       colorClass: "bg-cyan-700",
       bgImage: "/images/slide11.jpg",
-      description: "Championing the rights and welfare of marginalized groups through vocal and visible community action.",
       activities: [
-        "GBV prevention campaigns",
-        "Human rights training",
-        "Environmental drives",
-        "Stakeholder dialogues"
+        "Promote human rights.",
+        "Conduct civic education.",
+        "Advocate for equality and inclusion. ",
+        "Protect vulnerable groups."
       ],
       outcomes: [
-        "Informed decision making",
-        "Reduction in rights violations",
-        "Cleaner, greener environments"
+        "Informed communities. ",
+        "Increased social inclusion. ",
+        "Stronger community participation.",
+        "Improved social justice."
       ]
     },
     {
-      title: "Livelihoods",
-      icon: <Hammer />,
+      title: "Community Development and Environment",
       colorClass: "bg-emerald-700",
       bgImage: "/images/slide14.jpg",
-      description: "Uplifting living standards through sustainable economic and health initiatives.",
       activities: [
-        "Agribusiness training",
-        "Clean water projects",
-        "Public health outreach",
-        "Small business starter kits"
+        "Empower communities.",
+        "Promote environmental conservation.",
+        "Support health and sanitation.",
+        "Improve livelihoods."
       ],
       outcomes: [
-        "Enhanced household income",
-        "Improved community health",
-        "Self-reliant families"
+        "Improved quality of life.",
+        "Sustainable communities.",
+        "Cleaner environment.",
+        "Increased community resilience."
       ]
     }
   ]; 
@@ -184,7 +132,7 @@ const Programs = () => {
   return (
     <div className="font-sans text-gray-800 pt-16">
       
-      {/* ================= HERO SECTION ================= */}
+     
       <div className="relative py-24 px-4 md:py-36 flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 flex">
            <div className="w-1/2 h-full bg-cover bg-center" style={{ backgroundImage: "url('/images/slide12.jpg')" }}></div>
@@ -216,7 +164,7 @@ const Programs = () => {
       </div>
 
       
-      {/* ================= BENEFICIARIES SECTION ================= */}
+      
       <div className="bg-gray-50 py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-12">
@@ -226,25 +174,20 @@ const Programs = () => {
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
             {[
-              { label: "Children", icon: <Baby /> },
-              { label: "Youth", icon: <Users /> },
-              { label: "Students", icon: <GraduationCap /> },
-              { label: "Women", icon: <Heart /> },
-              { label: "Farmers", icon: <Sprout /> },
-              { label: "Community", icon: <Users /> },
+              { label: "Children" },
+              { label: "Youth" },
+              { label: "Students" },
+              { label: "Women" },
+              { label: "Farmers" },
+              { label: "Community" },
             ].map((item, i) => (
-              <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center hover:border-lime-500 hover:shadow-lg hover:-translate-y-1 transition duration-300 group cursor-default">
-                <div className="bg-lime-50 w-14 h-14 rounded-full flex items-center justify-center mx-auto mb-4 text-green-700 group-hover:bg-lime-600 group-hover:text-white transition-colors duration-300">
-                  {React.cloneElement(item.icon, { className: "w-7 h-7" })}
-                </div>
-                <h3 className="font-bold text-gray-800 text-sm group-hover:text-lime-700 transition-colors">{item.label}</h3>
+              <div key={i} className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 text-center">
+                <h3 className="font-bold text-gray-800 text-sm">{item.label}</h3>
               </div>
             ))}
           </div>
         </div>
       </div>
-
-      {/* ================= CTA SECTION ================= */}
       <div className="py-20 px-4 bg-white">
         <div className="max-w-5xl mx-auto bg-green-900 rounded-[2.5rem] p-8 md:p-16 text-center text-white relative overflow-hidden shadow-2xl">
           <div 
@@ -268,7 +211,6 @@ const Programs = () => {
           </div>
         </div>
       </div>
-
     </div>
   );
 }; 

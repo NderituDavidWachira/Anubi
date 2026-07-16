@@ -4,11 +4,10 @@ import { Link } from 'react-router-dom';
 const About = () => {
   return (
     <div className="font-sans text-gray-800 pt-16">
-      
-      {/* ================= HERO HEADER WITH GRADIENT FADE ================= */}
+ 
       <div className="relative py-24 px-4 overflow-hidden md:py-32 flex items-center justify-center">
         
-        {/* 1. Background Images Layer */}
+    
         <div className="absolute inset-0 flex">
             <div 
                 className="w-1/2 h-full bg-cover bg-center" 
@@ -49,8 +48,7 @@ const About = () => {
         </div>
       </div>
 
-      {/* ================= STORY & MISSION ================= */}
-      {/* Added pt-12 to account for the fade overlap visually */}
+   
       <div className="pt-12 pb-20 px-4 max-w-7xl mx-auto">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           
@@ -63,10 +61,19 @@ const About = () => {
             <h2 className="text-3xl font-bold text-gray-900 mb-6 font-montserrat">From Humble Beginnings at Dunga School</h2>
             <div className="prose text-gray-600 leading-relaxed space-y-4">
               <p>
-                Anubi Foundation was born out of a necessity to bridge the gap. We witnessed firsthand the immense talent within our youth, contrasted against the barriers they faced.
+                Founded in February 2025, Anubi Foundation Community-Based Organization (Anubi Foundation CBO) was established by CPA. Erick Otieno, FA with a vision to empower communities and create lasting opportunities for vulnerable and underserved populations. 
               </p>
               <p>
-                Despite the potential, our community struggled with limited engagement, insufficient educational support, and weak social structures. We decided to stop watching and start acting. Today, we coordinate interventions that address these challenges head-on.
+                Inspired by the untapped potential of young people and the challenges faced by many communities, the Foundation was created to bridge gaps in education, sports development, advocacy and community development. What began as a personal commitment to make a difference has grown into a community-driven organization dedicated to transforming lives through sustainable programmes and strategic partnerships.
+              </p>
+              <p>
+                Today, Anubi Foundation works with communities, government institutions, development partners and volunteers to promote access to quality education, nurture talent through sports, champion social justice and implement community development initiatives that improve lives and build a brighter future. 
+              </p>
+              <p style={{
+                fontWeight:"bold",
+                textAlign:"center"
+              }}>
+                Building Tomorrow Together. 
               </p>
             </div>
           </div>
@@ -78,7 +85,7 @@ const About = () => {
                 <h3 className="text-xl font-bold text-gray-900">Our Mission</h3>
               </div>
               <p className="text-gray-700">
-                To empower and uplift the community through education, healthcare, poverty alleviation, environmental sustainability and advocacy for human rights
+                To empower and uplift the community through education, Sports development, advocacy and community development by fostering innovation, strategic partnerships and inclusive participation. 
               </p>
             </div>
 

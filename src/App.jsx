@@ -8,6 +8,8 @@ import Programs from './pages/Programs';
 import Contact from './pages/Contact';
 import Donate from './pages/Donate';
 import BlogPost from './pages/BlogPost';
+import Form from './pages/Form';
+import Volunteer from './pages/volunteer';
 import ScrollToTop from './components/ScrollToTop';
 
 function App() {
@@ -23,6 +25,8 @@ function App() {
             <Route path="/programs" element={<Programs />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/Donate" element={<Donate />} /> 
+            <Route path="/volunteer" element={<Volunteer />} /> 
+            <Route path="/Form" element={<Form />} />
             <Route path="/news/:id" element={<BlogPost />} />
           </Routes>
         </main>

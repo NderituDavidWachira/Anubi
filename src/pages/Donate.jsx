@@ -6,7 +6,6 @@ import {
 } from 'lucide-react';
 
 const Donate = () => {
-  // Impact Tiers Data
   const impactTiers = [
     {
       title: "School Supplies",
@@ -50,9 +49,7 @@ const Donate = () => {
         
         {/* Content Layer */}
         <div className="relative z-30 text-center max-w-4xl mx-auto text-white px-4">
-           <div className="inline-block bg-lime-500/20 text-lime-300 border border-lime-400/30 rounded-full px-4 py-1 mb-4 text-xs md:text-sm font-bold tracking-widest uppercase backdrop-blur-sm">
-             Your Support Matters
-           </div>
+           
            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 font-montserrat tracking-tight leading-tight">
              Invest in the Future of <br/> <span className="text-lime-400">Kenya Youth</span>
            </h1>
@@ -62,95 +59,75 @@ const Donate = () => {
         </div>
       </div>
 
-      {/* ================= PAYMENT METHODS SECTION ================= */}
-      {/* -mt-10 pulls it up slightly into the gradient fade */}
       <div className="py-16 px-4 bg-gray-50 relative z-30">
         <div className="max-w-6xl mx-auto">
           
           <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900 font-montserrat mb-4">Payment Methods</h2>
+            <h2 className="text-3xl font-bold text-gray-900 font-montserrat mb-4">Support</h2>
             <p className="text-gray-600">Choose a secure and convenient way to send your support.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 items-start">
-            
-            {/* M-PESA CARD (Kept Green as it is standard M-PESA brand, but refined) */}
-            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 relative group hover:border-green-500 transition-all duration-300">
-              <div className="bg-green-600 p-6 text-white flex items-center justify-between">
-                <div>
-                  <h3 className="text-2xl font-bold font-montserrat">M-PESA</h3>
-                  <p className="text-green-100 text-sm opacity-90">Send money instantly via Mobile</p>
-                </div>
-                <Smartphone className="w-10 h-10 text-green-200" />
-              </div>
-              
-              <div className="p-8">
-                <div className="space-y-6">
-                  <div className="bg-green-50 rounded-xl p-5 border border-green-100">
-                    <p className="text-xs font-bold text-green-700 uppercase tracking-wide mb-2">Option 1: Paybill</p>
-                    <div className="flex justify-between items-center border-b border-green-200 pb-2 mb-2">
-                      <span className="text-gray-600">Business No.</span>
-                      <span className="font-mono font-bold text-xl text-gray-800">3456</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Account No.</span>
-                      <span className="font-mono font-bold text-lg text-gray-800">Name</span>
-                    </div>
-                  </div>
+          <div className="grid md:grid-cols-2 gap-8">
 
-                  <div className="bg-green-50 rounded-xl p-5 border border-green-100">
-                    <p className="text-xs font-bold text-green-700 uppercase tracking-wide mb-2">Option 2: Send Money</p>
-                    <div className="flex justify-between items-center">
-                      <span className="text-gray-600">Phone No.</span>
-                      <span className="font-mono font-bold text-xl text-gray-800">0718 626 733</span>
-                    </div>
-                    <p className="text-xs text-gray-500 mt-2 text-right">Anubi Foundation Treasurer</p>
-                  </div>
-                </div>
-
-                <div className="mt-6 pt-6 border-t border-gray-100">
-                  <p className="text-sm text-gray-500 italic flex items-center">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 mr-2" />
-                    You will receive an SMS confirmation instantly.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* BANK TRANSFER CARD (Updated from Blue to Dark Green/Forest) */}
+            {/* ---- Bank Transfer ---- */}
             <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 group hover:border-green-900 transition-all duration-300">
-              <div className="bg-green-900 p-6 text-white flex items-center justify-between">
+              <div className="bg-green-900 p-6 text-white flex items-center justify-center">
                 <div>
                   <h3 className="text-2xl font-bold font-montserrat">Bank Transfer</h3>
                   <p className="text-green-200 text-sm opacity-90">Local & International Transfers</p>
                 </div>
-                <CreditCard className="w-10 h-10 text-lime-400" />
+               
               </div>
               
               <div className="p-8">
                 <div className="space-y-4">
                   <div className="flex flex-col pb-3 border-b border-gray-100">
                     <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Bank Name</span>
-                    <span className="font-bold text-lg text-gray-800">Equity</span> 
+                    <span className="font-bold text-lg text-gray-800">Equity Bank</span> 
                   </div>
                   <div className="flex flex-col pb-3 border-b border-gray-100">
                     <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Account Name</span>
                     <span className="font-bold text-lg text-gray-800">Anubi Foundation CBO</span>
                   </div>
                   <div className="flex flex-col pb-3 border-b border-gray-100">
-                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Account Number</span>
-                    {/* Changed number color to Green */}
-                    <span className="font-mono font-bold text-xl text-green-800">3456</span>
+                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Paybill No</span>
+                    <span className="font-mono font-bold text-xl text-green-800">247247</span>
                   </div>
                   <div className="flex flex-col pb-3">
-                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Branch</span>
-                    <span className="font-bold text-lg text-gray-800">Homa Bay Branch</span>
+                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Account No</span>
+                    <span className="font-bold text-lg text-gray-800">676205</span>
+                  </div>
+                </div> 
+              </div>
+            </div>
+
+            {/* ---- M-Pesa ---- */}
+            <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 group hover:border-green-900 transition-all duration-300">
+              <div className="bg-green-900 p-6 text-white flex items-center justify-center">
+                <div>
+                  <h3 className="text-2xl font-bold font-montserrat flex items-center gap-2">
+                    <Smartphone className="w-6 h-6" /> M-Pesa
+                  </h3>
+                  <p className="text-green-200 text-sm opacity-90">Send Money or Buy Goods</p>
+                </div>
+              </div>
+
+              <div className="p-8">
+                <div className="space-y-4">
+                  <div className="flex flex-col pb-3 border-b border-gray-100">
+                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Send Money To</span>
+                    <span className="font-mono font-bold text-xl text-green-800">0119 529 172</span>
+                  </div>
+                  <div className="flex flex-col pb-3">
+                    <span className="text-sm text-gray-500 uppercase tracking-wider mb-1">Buy Goods Till Number</span>
+                    <span className="font-bold text-lg text-gray-400 italic">To be provided</span>
                   </div>
                 </div>
-
-                <div className="mt-6 pt-6 border-t border-gray-100">
-                  
-                </div>
+                <p className="text-xs text-gray-500 mt-6 leading-relaxed">
+                  On your M-Pesa menu, choose <strong>Send Money</strong> and enter the number above,
+                  or use <strong>Lipa na M-Pesa &rarr; Buy Goods and Services</strong> once the till
+                  number is published.
+                </p>
               </div>
             </div>
 

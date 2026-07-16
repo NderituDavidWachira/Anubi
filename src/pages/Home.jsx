@@ -33,45 +33,59 @@ const Home = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
-    }, 5000); 
+    }, 5000);
     return () => clearInterval(timer);
   }, [slides.length]);
 
   return (
     <div className="flex flex-col min-h-screen pt-16 font-sans text-gray-800">
-      
-      {/* ================= FLOATING SOCIAL ICONS (ICONS RETAINED HERE) ================= */}
+
+      {/* ================= FLOATING SOCIAL ICONS ================= */}
       <div className="fixed right-2 md:right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3 items-center">
-        <div className="w-[1px] h-12 bg-gray-400"></div>
+        <div className="w-[1px] h-12 bg-gray-300"></div>
+
+        {/* WhatsApp */}
+        <a
+          href="https://wa.me/254119529172"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:border-[#25D366] transition-colors duration-200"
+          aria-label="WhatsApp"
+        >
+          <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 md:w-5 md:h-5 text-[#25D366]">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.472-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12.04 2c-5.514 0-9.98 4.467-9.98 9.98 0 1.76.46 3.478 1.335 4.988L2 22l5.146-1.351a9.95 9.95 0 0 0 4.892 1.246h.004c5.513 0 9.98-4.467 9.98-9.98C21.998 6.467 17.554 2 12.04 2zm0 18.164h-.003a8.147 8.147 0 0 1-4.153-1.137l-.298-.177-3.055.801.815-2.978-.194-.306a8.15 8.15 0 0 1-1.248-4.386c0-4.505 3.665-8.171 8.174-8.171 4.502 0 8.166 3.665 8.166 8.171 0 4.506-3.664 8.183-8.204 8.183z"/>
+          </svg>
+        </a>
 
         {/* Facebook */}
-        <a 
-          href="https://www.facebook.com/profile.php?id=61580661762448" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300"
+        <a
+          href="https://www.facebook.com/profile.php?id=61591640307755"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:border-[#1877F2] transition-colors duration-200"
           aria-label="Facebook"
         >
           <Facebook className="w-4 h-4 md:w-5 md:h-5 text-[#1877F2] fill-current" />
         </a>
 
         {/* Instagram */}
-        <a 
-          href="https://www.instagram.com/anubi9690?igsh=NXIwdDBrbTdmMzgz" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300"
+        <a
+          href="https://www.instagram.com/anubi9690?igsh=NXIwdDBrbTdmMzgz"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:border-[#E1306C] transition-colors duration-200"
           aria-label="Instagram"
         >
           <Instagram className="w-4 h-4 md:w-5 md:h-5 text-[#E1306C]" />
         </a>
 
         {/* TikTok */}
-        <a 
-          href="https://vm.tiktok.com/ZS91ysfHjKFJs-0HTH2/" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300"
+        <a
+          href="https://vm.tiktok.com/ZS91ysfHjKFJs-0HTH2/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:border-black transition-colors duration-200"
           aria-label="TikTok"
         >
           <svg viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 md:w-5 md:h-5 text-black">
@@ -80,11 +94,11 @@ const Home = () => {
         </a>
 
         {/* YouTube */}
-        <a 
-          href="https://youtube.com/@anubifoudation?si=aAauAdfetDmTrGyr" 
-          target="_blank" 
-          rel="noopener noreferrer" 
-          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-xl hover:scale-110 transition-transform duration-300"
+        <a
+          href="https://youtube.com/@anubifoudation?si=aAauAdfetDmTrGyr"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-8 h-8 md:w-10 md:h-10 bg-white border border-gray-200 rounded-full flex items-center justify-center shadow-sm hover:border-[#FF0000] transition-colors duration-200"
           aria-label="YouTube"
         >
           <svg viewBox="0 0 24 24" className="w-5 h-5 md:w-6 md:h-6" xmlns="http://www.w3.org/2000/svg">
@@ -92,14 +106,13 @@ const Home = () => {
           </svg>
         </a>
 
-        <div className="w-[1px] h-12 bg-gray-400"></div>
+        <div className="w-[1px] h-12 bg-gray-300"></div>
       </div>
 
 
-      {/* ================= HERO SECTION (NO ICONS) ================= */}
-      <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden bg-gray-900 group">
-        
-        {/* --- SLIDER IMAGES --- */}
+      {/* ================= HERO SLIDER ================= */}
+      <div className="relative h-[calc(100vh-4rem)] w-full overflow-hidden bg-gray-900">
+
         {slides.map((slide, index) => (
           <div
             key={index}
@@ -107,35 +120,34 @@ const Home = () => {
               index === currentSlide ? 'opacity-100' : 'opacity-0'
             }`}
           >
-            <img 
-              src={slide.image} 
-              alt={slide.title} 
+            <img
+              src={slide.image}
+              alt={slide.title}
               className="w-full h-full object-cover object-[75%] md:object-center"
             />
             <div className="absolute inset-0 bg-black/50"></div>
-            <div className="absolute bottom-0 left-0 right-0 h-64 bg-gradient-to-t from-black/60 to-transparent"></div>
           </div>
         ))}
 
         {/* --- HERO TEXT CONTENT --- */}
         <div className="absolute inset-0 flex items-center z-10">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pr-12 md:pr-4">
-            <div className="max-w-3xl text-left text-white font-sans">
-              <div key={currentSlide} className="animate-fade-in space-y-6">
-                <span className="inline-block px-4 py-1 bg-yellow-500/20 text-yellow-400 border border-yellow-400 rounded-full text-xs font-bold tracking-wider uppercase mb-2 backdrop-blur-md">
-                  Welcome to Anubi Foundation
-                </span>
-                <h1 className="text-4xl md:text-6xl font-extrabold leading-tight drop-shadow-xl">
+            <div className="max-w-3xl text-left text-white">
+              <div key={currentSlide} className="animate-fade-in space-y-5">
+                <p className="text-yellow-400 font-semibold tracking-wider uppercase text-sm border-b border-yellow-400/60 pb-1 inline-block">
+                  Welcome to Anubi Foundation CBO
+                </p>
+                <h1 className="font-serif text-4xl md:text-6xl font-bold leading-tight">
                   {slides[currentSlide].title}
                 </h1>
-                <p className="text-lg md:text-xl text-gray-100 leading-relaxed font-light max-w-2xl drop-shadow-lg">
+                <p className="text-lg md:text-xl text-gray-100 leading-relaxed font-light max-w-2xl">
                   {slides[currentSlide].description}
                 </p>
-                <div className="flex flex-wrap gap-4 pt-4">
-                  <Link to="/programs" className="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-4 px-8 rounded-full transition transform hover:-translate-y-1 shadow-xl hover:shadow-2xl flex items-center">
+                <div className="flex flex-wrap gap-4 pt-3">
+                  <Link to="/programs" className="bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 px-7 rounded-md transition-colors">
                     Explore Programs
                   </Link>
-                  <Link to="/contact" className="bg-white/10 backdrop-blur-md border-2 border-white hover:bg-white hover:text-blue-900 text-white font-bold py-4 px-8 rounded-full transition transform hover:-translate-y-1 shadow-xl flex items-center">
+                  <Link to="/contact" className="border border-white/70 hover:bg-white hover:text-blue-900 text-white font-semibold py-3 px-7 rounded-md transition-colors">
                     Get Involved
                   </Link>
                 </div>
@@ -144,47 +156,59 @@ const Home = () => {
           </div>
         </div>
 
-        {/* === TRANSITION: FADE TO WHITE === */}
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-b from-transparent to-white z-20"></div>
-      
+        {/* Slide indicators — small, quiet, in keeping with the rest of the page */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 flex gap-2">
+          {slides.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentSlide(index)}
+              aria-label={`Go to slide ${index + 1}`}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                index === currentSlide ? 'w-6 bg-yellow-400' : 'w-1.5 bg-white/50'
+              }`}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* ================= WHO WE ARE (NO ICONS) ================= */}
-      <div className="relative bg-white pt-16 pb-24 px-4 overflow-hidden z-30">
+      {/* ================= WHO WE ARE ================= */}
+      <div className="bg-white pt-20 pb-24 px-4">
         <div className="max-w-7xl mx-auto">
-          
+
           {/* Intro Text */}
-          <div className="text-center max-w-4xl mx-auto mb-20">
-            <h4 className="text-yellow-600 font-bold uppercase tracking-wider text-sm mb-3">About Us</h4>
-            <div className="w-24 h-1 bg-yellow-500 mx-auto mb-8 rounded-full"></div>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h4 className="text-yellow-600 font-semibold uppercase tracking-wider text-sm mb-3">About Us</h4>
+            <div className="w-16 h-[3px] bg-yellow-500 mx-auto mb-8"></div>
             <p className="text-gray-600 text-lg leading-relaxed">
-              The Anubi Foundation is a beacon of hope in Kenya. We don't just provide aid; we build capacity. 
-              Our approach is holistic—addressing the root causes of poverty and inequality through sustainable interventions.
+              The Anubi Foundation is a beacon of hope in Kenya. We don't just provide aid; we build capacity.
+              Our approach is holistic — addressing the root causes of poverty and inequality through sustainable interventions.
             </p>
           </div>
+
           {/* Feature List + Image */}
           <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="relative group">
-               <div className="absolute -top-4 -left-4 w-full h-full border-2 border-yellow-500 rounded-2xl z-0 transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2"></div>
-               <img 
-                src="/images/Image.jpeg" 
-                alt="Community work" 
-                className="relative z-10 rounded-2xl shadow-2xl w-full h-[450px] object-cover"
+            <div className="relative">
+               <div className="absolute -top-3 -left-3 w-full h-full border-2 border-yellow-500 rounded-lg z-0"></div>
+               <img
+                src="/images/Image.jpeg"
+                alt="Community work"
+                className="relative z-10 rounded-lg shadow-md w-full h-[420px] object-cover"
               />
             </div>
-            
+
             <div>
-              <h3 className="text-3xl font-bold text-gray-900 mb-6">Our Holistic Approach</h3>
+              <h3 className="font-serif text-3xl font-bold text-gray-900 mb-5">Our Holistic Approach</h3>
               <p className="text-gray-600 mb-8">
                 We believe in solutions that last. By partnering with local leaders and utilizing indigenous knowledge, we ensure our programs are culturally relevant and impactful.
               </p>
-              <ul className="space-y-6 mb-10">
+              <ul className="space-y-5 mb-9">
                 {[
                   { title: "Community-Led", desc: "Initiatives designed by the people, for the people." },
                   { title: "Sustainable Growth", desc: "Focusing on long-term solutions, not just quick fixes." },
                   { title: "Empowerment", desc: "Uplifting youth and women to be leaders of change." }
                 ].map((item, idx) => (
-                  <li key={idx} className="flex items-start">
+                  <li key={idx} className="flex items-start gap-3">
+                    <span className="w-1.5 h-1.5 rounded-full bg-yellow-500 mt-2.5 flex-shrink-0"></span>
                     <div>
                       <strong className="block text-gray-900 text-lg mb-1">{item.title}</strong>
                       <span className="text-gray-600 text-sm">{item.desc}</span>
@@ -192,63 +216,58 @@ const Home = () => {
                   </li>
                 ))}
               </ul>
-              <Link to="/about" className="inline-flex items-center text-blue-900 font-bold hover:text-yellow-600 transition-colors group">
-                <span className="border-b-2 border-transparent group-hover:border-yellow-600">Read our full story</span> 
+              <Link to="/about" className="inline-flex items-center text-blue-900 font-semibold border-b-2 border-blue-900/30 hover:border-yellow-500 hover:text-yellow-600 transition-colors pb-0.5">
+                Read our full story
               </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ================= CORE PILLARS (NO ICONS) ================= */}
-      <div className="py-24 px-4 bg-slate-50">
+      {/* ================= CORE PILLARS ================= */}
+      <div className="py-24 px-4 bg-slate-50 border-t border-gray-100">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h4 className="text-blue-900 font-bold uppercase tracking-wider text-sm mb-2">What We Do</h4>
-            <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4 font-sans">Our Core Pillars</h2>
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <h2 className="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-4">Our Core Pillars</h2>
             <p className="text-gray-600 text-lg">
               We focus our efforts where they matter most.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { title: "Sports & Talent", desc: "Uniting youth and identifying raw talent through structured leagues.", color: "blue" },
-              { title: "Education", desc: "Scholarships and mentorship to ensure no child is left behind.", color: "gold" },
-              { title: "Civic Advocacy", desc: "Educating communities on rights for a just and equitable society.", color: "blue" },
-              { title: "Health & Nature", desc: "Sustainable farming and healthcare initiatives for better living.", color: "gold" }
+              { title: "Sports & Talent", desc: "Uniting youth and identifying raw talent through structured leagues." },
+              { title: "Education", desc: "Scholarships and mentorship to ensure no child is left behind." },
+              { title: "Civic Advocacy", desc: "Educating communities on rights for a just and equitable society." },
+              { title: "Health & Nature", desc: "Sustainable farming and healthcare initiatives for better living." }
             ].map((item, idx) => (
-              <div key={idx} className="bg-white p-8 rounded-xl shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 border-b-4 border-transparent hover:border-yellow-500 group">
-                <h3 className="text-xl font-bold text-gray-800 mb-3">{item.title}</h3>
+              <div key={idx} className="bg-white p-7 rounded-lg border border-gray-200 hover:border-yellow-500 transition-colors">
+                <h3 className="text-lg font-bold text-gray-800 mb-2">{item.title}</h3>
                 <p className="text-gray-600 text-sm leading-relaxed">{item.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </div>
-      
-      {/* ================= MONITORING & EVALUATION SECTION (NO ICONS) ================= */}
-      <div className="bg-green-900 text-white py-24 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '24px 24px'}}></div>
-        
-        <div className="max-w-6xl mx-auto relative z-10">
+
+      {/* ================= MONITORING & EVALUATION SECTION ================= */}
+      <div className="bg-green-900 text-white py-24 px-4">
+        <div className="max-w-6xl mx-auto">
           <div className="flex flex-col md:flex-row items-start gap-12">
             <div className="md:w-1/3">
-              <h2 className="text-3xl md:text-4xl font-bold font-sans mb-6">Monitoring &<br/>Evaluation</h2>
+              <h2 className="font-serif text-3xl md:text-4xl font-bold mb-6">Monitoring &<br/>Evaluation</h2>
               <p className="text-green-100 leading-relaxed text-lg mb-6">
                 Anubi Foundation is committed to transparency, accountability, and continuous learning to ensure effective delivery of its programs.
               </p>
-              <div className="w-24 h-1 bg-lime-500 rounded-full"></div>
+              <div className="w-16 h-[3px] bg-lime-400"></div>
             </div>
 
             {/* Right Col: Details */}
-            <div className="md:w-2/3 grid md:grid-cols-2 gap-8">
+            <div className="md:w-2/3 grid md:grid-cols-2 gap-6">
               {/* M&E Approach */}
-              <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                <h3 className="text-xl font-bold text-lime-400 mb-4 flex items-center gap-2">
-                  Our Approach
-                </h3>
-                <ul className="space-y-4">
+              <div className="bg-white/5 p-7 rounded-lg border border-white/10">
+                <h3 className="text-lg font-bold text-lime-400 mb-4">Our Approach</h3>
+                <ul className="space-y-3.5">
                   {[
                     "Clear program indicators aligned to objectives",
                     "Routine data collection (reports & feedback)",
@@ -257,7 +276,7 @@ const Home = () => {
                     "Documentation of lessons learned"
                   ].map((item, i) => (
                     <li key={i} className="flex items-start text-sm text-gray-200">
-                      <span className="w-1.5 h-1.5 bg-lime-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                      <span className="w-1.5 h-1.5 bg-lime-400 rounded-full mt-1.5 mr-3 flex-shrink-0"></span>
                       {item}
                     </li>
                   ))}
@@ -265,11 +284,9 @@ const Home = () => {
               </div>
 
               {/* M&E Purpose */}
-              <div className="bg-white/5 p-8 rounded-2xl border border-white/10 hover:bg-white/10 transition-colors">
-                <h3 className="text-xl font-bold text-lime-400 mb-4 flex items-center gap-2">
-                  Purpose
-                </h3>
-                <ul className="space-y-4">
+              <div className="bg-white/5 p-7 rounded-lg border border-white/10">
+                <h3 className="text-lg font-bold text-lime-400 mb-4">Purpose</h3>
+                <ul className="space-y-3.5">
                   {[
                     "Track progress and results",
                     "Ensure efficient use of resources",
@@ -277,7 +294,7 @@ const Home = () => {
                     "Strengthen accountability to donors & community"
                   ].map((item, i) => (
                     <li key={i} className="flex items-start text-sm text-gray-200">
-                      <span className="w-1.5 h-1.5 bg-lime-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                      <span className="w-1.5 h-1.5 bg-lime-400 rounded-full mt-1.5 mr-3 flex-shrink-0"></span>
                       {item}
                     </li>
                   ))}
@@ -288,28 +305,28 @@ const Home = () => {
         </div>
       </div>
 
-      {/* ================= GOVERNANCE SECTION (NO ICONS) ================= */}
-      <div className="py-24 px-4 bg-white">
+      {/* ================= GOVERNANCE SECTION ================= */}
+      <div className="py-24 px-4 bg-white border-t border-gray-100">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-             <h2 className="text-3xl font-bold text-gray-900 font-sans mb-4">Governance Structure</h2>
-             <div className="w-24 h-1 bg-lime-500 mx-auto rounded-full mb-4"></div>
+             <h2 className="font-serif text-3xl font-bold text-gray-900 mb-4">Governance Structure</h2>
+             <div className="w-16 h-[3px] bg-lime-500 mx-auto mb-4"></div>
              <p className="text-gray-600 max-w-2xl mx-auto">Ensuring strategic oversight and operational excellence.</p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Board */}
-            <div className="relative pl-8 border-l-4 border-lime-500">
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">Board of Directors</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">
+            <div className="pl-6 border-l-2 border-lime-500">
+              <h3 className="text-2xl font-bold text-gray-800 mb-3">Board of Directors</h3>
+              <p className="text-gray-600 leading-relaxed">
                 Anubi Foundation is overseen by a duly constituted Board of Directors that provides strategic direction, policy oversight, and fiduciary responsibility in line with its constitution and applicable laws.
               </p>
             </div>
 
             {/* Secretariat */}
-            <div className="relative pl-8 border-l-4 border-blue-800">
-              <h3 className="text-2xl font-bold text-gray-800 mb-4">The Secretariat</h3>
-              <p className="text-gray-600 leading-relaxed mb-6">
+            <div className="pl-6 border-l-2 border-blue-800">
+              <h3 className="text-2xl font-bold text-gray-800 mb-3">The Secretariat</h3>
+              <p className="text-gray-600 leading-relaxed">
                 Day-to-day operations are managed by a Secretariat led by the Executive Director, accountable to the Board for program implementation, financial management, and stakeholder engagement.
               </p>
             </div>
@@ -317,44 +334,40 @@ const Home = () => {
 
           {/* Governance Gallery */}
           <div className="mt-16">
-            <h4 className="font-bold text-gray-800 mb-6 flex items-center gap-2 text-lg">
+            <h4 className="font-semibold text-gray-800 mb-6 text-lg">
               Governance & Board Meetings
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-48 md:h-64">
               {/* Main Large Image */}
-              <div className="col-span-2 row-span-2 rounded-2xl overflow-hidden shadow-md relative group">
-                <img src="/images/slide12.jpg" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Board Meeting" />
-                <div className="absolute bottom-0 left-0 bg-gradient-to-t from-black/80 to-transparent p-6 w-full">
-                  <span className="text-white text-sm font-bold">Annual General Meeting 2025</span>
+              <div className="col-span-2 row-span-2 rounded-lg overflow-hidden relative">
+                <img src="/images/slide12.jpg" className="w-full h-full object-cover" alt="Board Meeting" />
+                <div className="absolute bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent p-5 w-full">
+                  <span className="text-white text-sm font-semibold">Annual General Meeting 2025</span>
                 </div>
               </div>
               {/* Smaller Images */}
-              <div className="rounded-2xl overflow-hidden shadow-sm h-full group">
-                 <img src="/images/slide13.jpg" className="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Strategy Session" />
+              <div className="rounded-lg overflow-hidden h-full">
+                 <img src="/images/slide13.jpg" className="w-full h-full object-cover" alt="Strategy Session" />
               </div>
-              <div className="rounded-2xl overflow-hidden shadow-sm h-full group">
-                 <img src="/images/slide11.jpg" className="w-full h-full object-cover group-hover:scale-110 transition-transform" alt="Stakeholder Engagement" />
+              <div className="rounded-lg overflow-hidden h-full">
+                 <img src="/images/slide11.jpg" className="w-full h-full object-cover" alt="Stakeholder Engagement" />
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ================= CALL TO ACTION (NO ICONS) ================= */}
-      <div className="relative py-8 px-4 bg-gray-900 text-white overflow-hidden border-t-2 border-white">
-        <div className="absolute inset-0 opacity-20 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-900 rounded-full opacity-20 filter blur-[100px] translate-x-1/2 -translate-y-1/2"></div>
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <div>
-            <h3 className="text-2xl font-bold mb-8">Ready to make a difference?</h3>
-            <div className="flex flex-col sm:flex-row justify-center gap-6">
-              <Link to="/contact" className="bg-blue-900 text-white font-bold py-4 px-10 rounded-full hover:bg-blue-800 transition transform hover:-translate-y-1 shadow-lg shadow-blue-900/50">
-                Become a Partner
-              </Link>
-              <Link to="/donate" className="bg-transparent border-2 border-gray-600 text-white font-bold py-4 px-10 rounded-full hover:bg-white hover:text-gray-900 hover:border-white transition">
-                Donate Now
-              </Link>
-            </div>
+      {/* ================= CALL TO ACTION ================= */}
+      <div className="py-16 px-4 bg-gray-900 text-white border-t border-white/10">
+        <div className="max-w-4xl mx-auto text-center">
+          <h3 className="font-serif text-2xl font-bold mb-8">Ready to make a difference?</h3>
+          <div className="flex flex-col sm:flex-row justify-center gap-5">
+            <Link to="/contact" className="bg-blue-900 hover:bg-blue-800 text-white font-semibold py-3 px-8 rounded-md transition-colors">
+              Become a Partner
+            </Link>
+            <Link to="/donate" className="border border-gray-500 hover:bg-white hover:text-gray-900 hover:border-white text-white font-semibold py-3 px-8 rounded-md transition-colors">
+              Donate Now
+            </Link>
           </div>
         </div>
       </div>

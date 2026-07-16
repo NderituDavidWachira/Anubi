@@ -8,10 +8,7 @@ const Navbar = () => {
   return (
     <div className="fixed top-0 left-0 w-full z-50">
       
-      {/* 1. CHANGED COLOR: 'bg-green-900' (Deep Forest Green) 
-         This is much richer than black but still professional. 
-         It compliments the Lime Green logo perfectly.
-      */}
+     
       <div className="bg-lime-600 text-white py-2 text-xs md:text-sm transition-colors duration-300 border-b border-green-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-center md:justify-end items-center gap-2 md:gap-6 md:space-x-6">
           <div className="flex items-center hover:text-lime-300 transition cursor-pointer">
@@ -20,17 +17,15 @@ const Navbar = () => {
           </div>
           <div className="flex items-center hover:text-lime-300 transition cursor-pointer">
             <Phone className="w-4 h-4 mr-2" />
-            <span>+254 712 390 515</span>
+            <span>+254119 529 172 / +254710 742 928 </span>
           </div>
         </div>
       </div>
 
-      {/* Main Navigation */}
       <nav className="bg-white shadow-md">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20"> 
             
-            {/* LOGO SECTION */}
             <div className="flex items-center">
               <Link to="/" className="flex items-center gap-3 group">
                 <img 
@@ -38,16 +33,18 @@ const Navbar = () => {
                   alt="Anubi Foundation Logo" 
                   className="h-14 w-auto object-contain" 
                 />
-                
-                {/* STACKED LOGO TEXT */}
+              
                 <div className="flex flex-col justify-center leading-none">
-                  {/* ANUBI in Lime Green */}
+               
                   <span className="text-lime-600 font-extrabold text-2xl tracking-tight group-hover:text-lime-500 transition-colors uppercase" style={{ fontFamily: 'Arial, sans-serif' }}>
                     ANUBI
                   </span>
-                  {/* FOUNDATION in Black with wide spacing */}
+                
                   <span className="text-black font-bold text-[0.65rem] tracking-[0.25em] uppercase">
                     FOUNDATION
+                  </span>
+                  <span className="text-lime-600 font-extrabold text-2xl tracking-tight group-hover:text-lime-500 transition-colors uppercase" style={{ fontFamily: 'Arial, sans-serif' }}>
+                    CBO
                   </span>
                 </div>
               </Link>
@@ -58,6 +55,7 @@ const Navbar = () => {
               <Link to="/" className="text-gray-700 hover:text-lime-600 font-bold transition-colors">Home</Link>
               <Link to="/about" className="text-gray-700 hover:text-lime-600 font-medium transition-colors">About Us</Link>
               <Link to="/programs" className="text-gray-700 hover:text-lime-600 font-medium transition-colors">Programs</Link>
+              <Link to="/Form" className="text-gray-700 hover:text-lime-600 font-medium transition-colors">Join Us</Link>
               
               {/* Button matches the ANUBI Lime Green */}
               <Link to="/contact" className="bg-lime-600 text-white font-bold px-6 py-2.5 rounded-full hover:bg-lime-700 transition shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
@@ -83,6 +81,9 @@ const Navbar = () => {
               <Link to="/programs" onClick={() => setIsOpen(false)} className="text-gray-800 font-medium py-3 border-b border-gray-100 hover:text-lime-600 hover:pl-2 transition-all">Programs</Link>
               <Link to="/contact" onClick={() => setIsOpen(false)} className="mt-4 bg-lime-600 text-white text-center font-bold py-3 rounded-lg hover:bg-lime-700 shadow-md">
                 Get Involved
+              </Link>
+              <Link to="/Form" onClick={() => setIsOpen(false)} className="mt-4 bg-lime-600 text-white text-center font-bold py-3 rounded-lg hover:bg-lime-700 shadow-md">
+                Join Us
               </Link>
             </div>
           </div>

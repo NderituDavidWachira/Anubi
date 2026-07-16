@@ -65,9 +65,9 @@ const Contact = () => {
               <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-lime-600 mr-2 flex-shrink-0"/> Academic Mentorship</li>
               <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-lime-600 mr-2 flex-shrink-0"/> Event Organizing</li>
             </ul>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-green-700 font-bold text-sm flex items-center hover:text-green-900 transition">
+            <Link to="/volunteer" className="text-green-700 font-bold text-sm flex items-center hover:text-green-900 transition">
               Apply to Volunteer <ArrowRight className="ml-2 w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
           {/* Partner Card */}
@@ -84,9 +84,9 @@ const Contact = () => {
               <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-lime-500 mr-2 flex-shrink-0"/> Corporate CSR</li>
               <li className="flex items-center"><CheckCircle2 className="w-4 h-4 text-lime-500 mr-2 flex-shrink-0"/> Joint Advocacy</li>
             </ul>
-            <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="text-lime-600 font-bold text-sm flex items-center hover:text-lime-800 transition">
+            <Link to="/volunteer" className="text-lime-600 font-bold text-sm flex items-center hover:text-lime-800 transition">
               Discuss Partnership <ArrowRight className="ml-2 w-4 h-4" />
-            </a>
+            </Link>
           </div>
 
           {/* Donate Card */}
@@ -156,19 +156,19 @@ const Contact = () => {
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 text-base">Call Us</h3>
-                    <p className="text-sm text-gray-600 mt-1">+254 718 626 733</p>
-                    <p className="text-sm text-gray-600">+254 712 390 515</p>
+                    <p className="text-sm text-gray-600 mt-1">0119529172</p>
+                    <p className="text-sm text-gray-600">0712 390 515</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Right: WhatsApp CTA with Background Image */}
+           
             <div 
               className="relative md:w-2/5 p-8 md:p-10 flex flex-col justify-center items-center text-center text-white bg-cover bg-center" 
               style={{ backgroundImage: "url('/images/slide13.jpg')" }}
             >
-               {/* Overlay - Updated to Green Theme */}
+             
                <div className="absolute inset-0 bg-green-900/90 mix-blend-multiply"></div>
 
                <div className="relative z-10 flex flex-col items-center">
