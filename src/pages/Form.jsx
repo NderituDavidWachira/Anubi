@@ -9,16 +9,12 @@ const RegistrationForm = () => {
     lastName: "",
     idNumber: "",
     phoneNumber: "",
-    country: "",
     county: "",
-    constituency: "",
-    ward: "",
     declaration: false,
   });
 
-  // Privacy Notice & Consent Statement — user must scroll to the bottom
-  // of the notice before the ACCEPT action becomes available.
-  const [hasScrolledPrivacy, setHasScrolledPrivacy] = useState(false);
+  // Privacy Notice & Consent Statement — Accept becomes available once the
+  // user has checked "I confirm..." above.
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
 
   // stage: 'form' -> 'awaiting_payment' -> 'success' | 'failed'
@@ -35,14 +31,6 @@ const RegistrationForm = () => {
       ...formData,
       [name]: type === "checkbox" ? checked : value,
     });
-  };
-
-  const handlePrivacyScroll = (e) => {
-    const { scrollTop, scrollHeight, clientHeight } = e.target;
-    // small buffer so it triggers even if the browser rounds pixels
-    if (scrollHeight - scrollTop - clientHeight < 10) {
-      setHasScrolledPrivacy(true);
-    }
   };
 
   const stopPolling = () => {
@@ -100,7 +88,7 @@ const RegistrationForm = () => {
     }
 
     if (!agreedPrivacy) {
-      alert("Please scroll through and agree to the Privacy Notice and Consent Statement before submitting.");
+      alert("Please accept the Privacy Notice and Consent Statement before submitting.");
       return;
     }
 
@@ -139,27 +127,23 @@ const RegistrationForm = () => {
   };
 
   const handleJoinWhatsApp = () => {
-    window.location.href = "https://wa.me/254718626733";
-  };
+  window.open("https://chat.whatsapp.com/INpksgc2R4VHp8cEsyZ9Pp?s=sh&p=a&ilr=4&amv=0", "_blank", "noopener,noreferrer");
+};
 
-  // ---- Awaiting payment confirmation screen ----
+
   if (stage === "awaiting_payment") {
     return (
       <div className="form-container">
         <h2>Check Your Phone</h2>
         <div className="payment-box">
           <p>An M-Pesa prompt has been sent to <strong>{formData.phoneNumber}</strong>.</p>
-          <p>Please enter your M-Pesa PIN to complete your Kshs. 100 membership registration.</p>
+          <p>Please enter your M-Pesa PIN to complete your Kshs. 200 membership registration.</p>
           <p><em>Waiting for confirmation...</em></p>
         </div>
-        {/* WhatsApp link is provided as soon as registration is submitted,
-            so the user has it in hand regardless of how long payment confirmation takes. */}
-        <button onClick={handleJoinWhatsApp}>Join WhatsApp Group</button>
       </div>
     );
   }
 
-  // ---- Payment succeeded ----
   if (stage === "success") {
     return (
       <div className="form-container">
@@ -172,8 +156,6 @@ const RegistrationForm = () => {
       </div>
     );
   }
-
- 
   if (stage === "failed") {
     return (
       <div className="form-container">
@@ -188,14 +170,14 @@ const RegistrationForm = () => {
 
   const canRegister = formData.declaration && agreedPrivacy && !isSubmitting;
 
-  // ---- Main form ----
+ 
   return (
     <div className="form-container">
       <h2>Anubi Foundation CBO Membership Registration Form</h2>
       <p>
         Thank you for your interest in joining Anubi Foundation CBO. Please complete the form
         below. Membership registration is subject to payment of a non-refundable
-        registration fee of Kshs. 100, paid automatically via M-Pesa STK push.
+        registration fee of Kshs. 200, paid automatically via M-Pesa STK push.
       </p>
 
       {errorMessage && <div className="error-box">{errorMessage}</div>}
@@ -217,7 +199,12 @@ const RegistrationForm = () => {
         </label>
 
         <label>
-          M-Pesa Phone Number:
+          County:
+          <input type="text" name="county" value={formData.county} onChange={handleChange} required />
+        </label>
+
+        <label>
+          Phone Number:
           <input
             type="tel"
             name="phoneNumber"
@@ -229,45 +216,22 @@ const RegistrationForm = () => {
         </label>
 
         <label>
-          Country:
-          <input type="text" name="country" value={formData.country} onChange={handleChange} required />
-        </label>
-
-        <label>
-          County:
-          <input type="text" name="county" value={formData.county} onChange={handleChange} required />
-        </label>
-
-        <label>
-          Constituency:
-          <input type="text" name="constituency" value={formData.constituency} onChange={handleChange} required />
-        </label>
-
-        <label>
-          Ward:
-          <input type="text" name="ward" value={formData.ward} onChange={handleChange} required />
-        </label>
-
-        <label>
           Registration Amount:
-          <input type="text" value="Kshs. 100" readOnly />
+          <input type="text" value="Kshs. 200" readOnly />
         </label>
 
         <label className="checkbox-label">
-          <input type="checkbox" name="declaration" checked={formData.declaration} onChange={handleChange} required />
+          <input type="checkbox" name="declaration" checked={formData.declaration} onChange={handleChange} required  onClick={() => setAgreedPrivacy(true)} />
           I confirm that the information provided is accurate and I agree to abide by the rules of Anubi Foundation CBO.
         </label>
 
         <div className="privacy-notice-section">
           <p className="privacy-notice-intro">
-            Please review our Privacy Notice and Consent Statement. You must read to the
-            bottom of the agreement before you can accept:
+            Please review our Privacy Notice and Consent Statement below. Once you've
+            checked "I confirm" above, you can accept it here:
           </p>
 
-          <div
-            className="privacy-notice-box"
-            onScroll={handlePrivacyScroll}
-          >
+          <div className="privacy-notice-box">
             <p>
               Anubi Foundation CBO ("we", "us", "our") collects the personal
               information you provide in this form for the purpose of processing your
@@ -297,24 +261,6 @@ const RegistrationForm = () => {
             </p>
           </div>
 
-          <p className="privacy-notice-footer">
-            By clicking "Accept," you accept our Privacy Notice and Consent Statement.
-          </p>
-
-          <div className="privacy-notice-accept-row">
-            {agreedPrivacy ? (
-              <span className="privacy-notice-accepted">Accepted ✓</span>
-            ) : (
-              <button
-                type="button"
-                className="privacy-notice-accept-btn"
-                disabled={!hasScrolledPrivacy}
-                onClick={() => setAgreedPrivacy(true)}
-              >
-                Accept
-              </button>
-            )} 
-          </div>
         </div>
 
         <button type="submit" disabled={!canRegister}>

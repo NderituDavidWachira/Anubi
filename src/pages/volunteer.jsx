@@ -12,7 +12,7 @@ const APPLICANT_TYPES = [
   "Other",
 ];
 
-const AREAS_OF_INTEREST = [
+const AREAS_OF_INTEREST = [ 
   "Education Support",
   "Sports Development",
   "Healthcare & Medical Outreach",
@@ -71,7 +71,6 @@ const Volunteer = () => {
   const [hasScrolledPrivacy, setHasScrolledPrivacy] = useState(false);
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
 
-  // stage: 'form' -> 'submitting' -> 'success' | 'error'
   const [stage, setStage] = useState("form");
   const [errorMessage, setErrorMessage] = useState("");
 

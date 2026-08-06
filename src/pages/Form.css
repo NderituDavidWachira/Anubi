@@ -77,14 +77,14 @@ button:disabled {
   margin: 5px 0;
 }
 
-/* Labels */
+
 .form-container label {
   display: block;
   margin-bottom: 12px;
   font-weight: 500;
 }
 
-/* Inputs */
+
 .form-container input[type="text"],
 .form-container input[type="number"],
 .form-container input[type="email"],
@@ -103,17 +103,16 @@ button:disabled {
 .form-container input[type="number"]:focus,
 .form-container input[type="email"]:focus,
 .form-container input[type="tel"]:focus {
-  border-color: #006400; /* green accent */
+  border-color: #006400;
   outline: none;
   box-shadow: 0 0 6px rgba(0, 100, 0, 0.3);
 }
 
-/* Checkbox */
+
 .form-container input[type="checkbox"] {
   margin-right: 8px;
 }
 
-/* ---- Privacy Notice & Consent Statement ---- */
 .privacy-notice-section {
   margin: 20px 0;
 }

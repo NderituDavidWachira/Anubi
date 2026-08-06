@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 
 const Contact = () => {
-  const whatsappNumber = "254718626733"; 
+  const whatsappNumber = "254119529172"; 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=Hello%20Anubi%20Foundation,%20I%20would%20like%20to%20get%20involved!`;
 
   return (
@@ -38,9 +38,7 @@ const Contact = () => {
            </p>
         </div>
       </div>
-
-      {/* ================= HOW YOU CAN HELP ================= */}
-      {/* -mt-10 to pull it slightly into the fade area if desired, or just keep padding */}
+  
       <div className="pt-6 pb-20 px-4 max-w-6xl mx-auto relative z-30">
         <div className="text-center mb-12">
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 font-montserrat mb-4">How You Can Help</h2>
@@ -48,10 +46,7 @@ const Contact = () => {
             We believe in the power of collective action. Here are three impactful ways you can contribute to our mission.
           </p>
         </div>
-
         <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
-          
-          {/* Volunteer Card */}
           <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:border-green-600 transition-all duration-300 group">
             <div className="w-12 h-12 bg-lime-50 rounded-full flex items-center justify-center text-green-700 mb-5 group-hover:bg-green-700 group-hover:text-white transition-colors">
               <Users className="w-6 h-6" />
@@ -110,7 +105,6 @@ const Contact = () => {
         </div>
       </div>
 
-      {/* ================= CONTACT & LOCATION SECTION ================= */}
       <div className="bg-gray-50 pt-6 pb-16 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col md:flex-row">
@@ -149,15 +143,15 @@ const Contact = () => {
                   </div>
                 </div>
 
-                {/* Phone */}
+                
                 <div className="flex items-start">
                   <div className="bg-lime-50 p-2 rounded-lg text-lime-600 mr-4 flex-shrink-0">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 text-base">Call Us</h3>
-                    <p className="text-sm text-gray-600 mt-1">0119529172</p>
-                    <p className="text-sm text-gray-600">0712 390 515</p>
+                    <p className="text-sm text-gray-600 mt-1">0119 529 172</p>
+                    <p className="text-sm text-gray-600">0710 742 928 </p>
                   </div>
                 </div>
               </div>

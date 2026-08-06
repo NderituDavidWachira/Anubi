@@ -2,10 +2,130 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram } from 'lucide-react';
 
+// Turns "National Industrial Training Authority (NITA)" into "national-industrial-training-authority-nita"
+const slugify = (name) =>
+  name
+    .toLowerCase()
+    .replace(/[()]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const PartnersCarousel = ({ partners }) => {
+  const [isPaused, setIsPaused] = useState(false);
+  
+  const track = [...partners, ...partners];
+
+  return (
+    <div
+      className="partners-carousel-viewport"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div className={`partners-carousel-track ${isPaused ? 'paused' : ''}`}>
+        {track.map((partner, idx) => (
+          <div key={idx} className="partner-logo-card" title={partner.name}>
+            {/* Drop the real logo file in /images/partners/ using this same filename */}
+            <img
+              src={`/assets/partners/${slugify(partner.name)}.png`}
+              alt={partner.name}
+              onError={(e) => {
+                e.currentTarget.style.display = 'none';
+                e.currentTarget.nextSibling.style.display = 'flex';
+              }}
+            />
+            <div className="partner-logo-placeholder">
+              <span>{partner.name}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <style>{`
+        .partners-carousel-viewport {
+          overflow: hidden;
+          position: relative;
+          width: 100%;
+          -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+        }
+
+        .partners-carousel-track {
+          display: flex;
+          align-items: center;
+          gap: 20px;
+          width: max-content;
+          animation: partnersScroll 28s linear infinite;
+        }
+
+        .partners-carousel-track.paused {
+          animation-play-state: paused;
+        }
+
+        @keyframes partnersScroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-50%); }
+        }
+
+        .partner-logo-card {
+          flex: 0 0 auto;
+          width: 200px;
+          height: 110px;
+          background: #ffffff;
+          border: 1px solid #e2e8f0;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          padding: 10px;
+          transition: all 0.3s ease;
+        }
+
+        .partner-logo-card:hover {
+          border-color: #eab308;
+          box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+          transform: translateY(-3px);
+        }
+
+        .partner-logo-card img {
+          max-width: 100%;
+          max-height: 100%;
+          object-fit: contain;
+        }
+
+        .partner-logo-placeholder {
+          display: none;
+          width: 100%;
+          height: 100%;
+          align-items: center;
+          justify-content: center;
+          text-align: center;
+          background: #f8fafc;
+          border-radius: 6px;
+        }
+
+        .partner-logo-placeholder span {
+          font-size: 0.6875rem;
+          font-weight: 600;
+          color: #94a3b8;
+          line-height: 1.3;
+          padding: 0 6px;
+        }
+
+        @media (max-width: 768px) {
+          .partner-logo-card {
+            width: 150px;
+            height: 84px;
+          }
+        }
+      `}</style>
+    </div>
+  );
+};
+
 const Home = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
 
-  // --- SLIDER DATA ---
+  
   const slides = [
     {
       image: '/images/slide11.jpg',
@@ -29,7 +149,22 @@ const Home = () => {
     }
   ];
 
-  // Auto-scroll slider
+  
+  const partners = [
+   
+    { name: "Ministry of Education", category: "Government Agencies" },
+    { name: "State Department for Youth Affairs and Creative Economy", category: "Government Agencies" },
+    { name: "National Industrial Training Authority (NITA)", category: "Government Agencies" },
+    
+    { name: "World Vision Kenya", category: "NGOs" },
+    { name: "Plan International Kenya", category: "NGOs" },
+    { name: "Save the Children Kenya", category: "NGOs" },
+    
+    { name: "Ryantech Solutions Ltd", category: "Corporate Partners" },
+    { name: "Kenya Community Development Foundation (KCDF)", category: "Community Organizations" },
+    { name: "Uwezo Fund", category: "Community Organizations" }
+  ];
+
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
@@ -40,11 +175,9 @@ const Home = () => {
   return (
     <div className="flex flex-col min-h-screen pt-16 font-sans text-gray-800">
 
-      {/* ================= FLOATING SOCIAL ICONS ================= */}
       <div className="fixed right-2 md:right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-3 items-center">
         <div className="w-[1px] h-12 bg-gray-300"></div>
 
-        {/* WhatsApp */}
         <a
           href="https://wa.me/254119529172"
           target="_blank"
@@ -105,7 +238,7 @@ const Home = () => {
              <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#FF0000" />
           </svg>
         </a>
-
+ 
         <div className="w-[1px] h-12 bg-gray-300"></div>
       </div>
 
@@ -239,7 +372,7 @@ const Home = () => {
               { title: "Sports & Talent", desc: "Uniting youth and identifying raw talent through structured leagues." },
               { title: "Education", desc: "Scholarships and mentorship to ensure no child is left behind." },
               { title: "Civic Advocacy", desc: "Educating communities on rights for a just and equitable society." },
-              { title: "Health & Nature", desc: "Sustainable farming and healthcare initiatives for better living." }
+              { title: "Community Development ", desc: "Sustainable farming and healthcare initiatives for better living." }
             ].map((item, idx) => (
               <div key={idx} className="bg-white p-7 rounded-lg border border-gray-200 hover:border-yellow-500 transition-colors">
                 <h3 className="text-lg font-bold text-gray-800 mb-2">{item.title}</h3>
@@ -317,7 +450,7 @@ const Home = () => {
           <div className="grid md:grid-cols-2 gap-12 items-start">
             {/* Board */}
             <div className="pl-6 border-l-2 border-lime-500">
-              <h3 className="text-2xl font-bold text-gray-800 mb-3">Board of Directors</h3>
+              <h3 className="text-2xl font-bold text-gray-800 mb-3">BOARD OF COMMITTEES </h3>
               <p className="text-gray-600 leading-relaxed">
                 Anubi Foundation is overseen by a duly constituted Board of Directors that provides strategic direction, policy oversight, and fiduciary responsibility in line with its constitution and applicable laws.
               </p>
@@ -327,33 +460,24 @@ const Home = () => {
             <div className="pl-6 border-l-2 border-blue-800">
               <h3 className="text-2xl font-bold text-gray-800 mb-3">The Secretariat</h3>
               <p className="text-gray-600 leading-relaxed">
-                Day-to-day operations are managed by a Secretariat led by the Executive Director, accountable to the Board for program implementation, financial management, and stakeholder engagement.
+                Day-to-day operations are managed by a Secretariat Led by C.E.O, accountable to the Board for program implementation, financial management, and stakeholder engagement.
               </p>
             </div>
           </div>
+        </div>
+      </div>
 
-          {/* Governance Gallery */}
-          <div className="mt-16">
-            <h4 className="font-semibold text-gray-800 mb-6 text-lg">
-              Governance & Board Meetings
-            </h4>
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 h-48 md:h-64">
-              {/* Main Large Image */}
-              <div className="col-span-2 row-span-2 rounded-lg overflow-hidden relative">
-                <img src="/images/slide12.jpg" className="w-full h-full object-cover" alt="Board Meeting" />
-                <div className="absolute bottom-0 left-0 bg-gradient-to-t from-black/70 to-transparent p-5 w-full">
-                  <span className="text-white text-sm font-semibold">Annual General Meeting 2025</span>
-                </div>
-              </div>
-              {/* Smaller Images */}
-              <div className="rounded-lg overflow-hidden h-full">
-                 <img src="/images/slide13.jpg" className="w-full h-full object-cover" alt="Strategy Session" />
-              </div>
-              <div className="rounded-lg overflow-hidden h-full">
-                 <img src="/images/slide11.jpg" className="w-full h-full object-cover" alt="Stakeholder Engagement" />
-              </div>
-            </div>
+      {/* ================= OUR PARTNERS SECTION ================= */}
+      <div className="py-12 px-4 bg-slate-50 border-t border-gray-100 overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-10">
+            <h2 className="font-serif text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+              Our <span className="text-yellow-500">Partners</span>
+            </h2>
+            <div className="w-14 h-[3px] bg-yellow-500 mx-auto"></div>
           </div>
+
+          <PartnersCarousel partners={partners} />
         </div>
       </div>
 

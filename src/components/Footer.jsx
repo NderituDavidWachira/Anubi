@@ -80,6 +80,12 @@ const Footer = () => {
                 info@anubifoundation.org
               </a>
             </li>
+            <li className="flex items-center group">
+              <Mail className="w-5 h-5 mr-3 text-brand-gold flex-shrink-0 group-hover:text-white transition-colors" />
+              <a href="mailto:anubifoundationcbo@gmail.com" className="hover:text-white transition-colors">
+                anubifoundationcbo@gmail.com
+              </a>
+            </li>
           </ul>
         </div>
       </div>
